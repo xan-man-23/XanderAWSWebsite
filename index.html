@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -13,6 +14,7 @@
         font-family: Arial, sans-serif;
         line-height: 1.6;
         padding: 20px;
+        transition: background 0.3s, color 0.3s;
       }
 
       h2 {
@@ -28,9 +30,22 @@
         font-weight: bold;
         color: #ffb347;
       }
+
+      button {
+        padding: 8px 15px;
+        margin-bottom: 20px;
+        font-weight: bold;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        background: #5fd7ff;
+        color: black;
+      }
     </style>
   </head>
   <body>
+    <button id="toggleTheme">Toggle Light/Dark Mode</button>
+
     <h1 id="xanderDemo">Welcome!</h1>
 
     <h2>Background</h2>
@@ -42,24 +57,30 @@
     <p>
       I enjoy anything with computers. I use Arch btw... In my free time, I do lots of CTFs on HackerOne and Hack The Box. One of the projects I am most excited about is programming a PS1 emulator in C. This will run on my Raspberry Pi, and with an ESP32 I am programming a remote control to play games via a breadboard.
     </p>
+
     <h3>Here is my Linkedin</h3>
+
     <script>
       const link = document.createElement("a");
-
       link.textContent = "Connect with me if you would like!";
       link.href = "https://www.linkedin.com/in/xander-whitby2020/";
-
       link.target = "_blank";
       link.style.color = "#5fd7ff";
       link.style.textDecoration = "none";
       link.style.fontWeight = "bold";
-
       document.querySelector("h3").after(link);
-      
+
+      document.getElementById("toggleTheme").addEventListener("click", () => {
+        const body = document.body;
+        if (body.style.backgroundColor === "white") {
+          body.style.backgroundColor = "#1a1a1a";
+          body.style.color = "#e0e0e0";
+        } else {
+          body.style.backgroundColor = "white";
+          body.style.color = "black";
+        }
+      });
     </script>
-    
-
-
   </body>
 </html>
 
